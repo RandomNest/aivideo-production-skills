@@ -1,0 +1,135 @@
+{
+  "mode": "test",
+  "question": "Does the apprentice understand the promotion before we hear the shop open?",
+  "opening": {
+    "version": 1,
+    "facts": {
+      "key.holder": "Inez",
+      "sign": "closed",
+      "door": "locked"
+    }
+  },
+  "changes": [
+    {
+      "id": "alt",
+      "scene": "S01",
+      "revision": "v001",
+      "base": 1,
+      "set": {
+        "door": [
+          "locked",
+          "open"
+        ]
+      },
+      "review": "FAIL",
+      "reason": "The shop would open before the handoff."
+    },
+    {
+      "id": "give",
+      "scene": "S01",
+      "revision": "v002",
+      "base": 1,
+      "set": {
+        "key.holder": [
+          "Inez",
+          "Rae"
+        ]
+      },
+      "review": "PASS",
+      "reason": "Inez lets go before Rae turns toward the door."
+    }
+  ],
+  "shot_states": {"S01_SH01": 1, "S01_SH02": 2},
+  "takes": [
+    {
+      "id": "wide",
+      "shot": "S01_SH01",
+      "state": 1,
+      "frames": 120,
+      "observed": {
+        "key.holder": "Inez",
+        "door": "locked"
+      },
+      "scores": {
+        "face": 2,
+        "wardrobe": 2,
+        "set": 2,
+        "props": 2,
+        "light": 2,
+        "motion": 2
+      },
+      "omitted_reason": "Silent paper proxy. Sound reviewed in the cut.",
+      "critical": false
+    },
+    {
+      "id": "wrong",
+      "shot": "S01_SH02",
+      "state": 2,
+      "frames": 120,
+      "observed": {
+        "key.holder": "Inez"
+      },
+      "scores": {
+        "face": 2,
+        "wardrobe": 2,
+        "set": 2,
+        "props": 2,
+        "light": 2,
+        "motion": 2
+      },
+      "omitted_reason": "Silent paper proxy. Sound reviewed in the cut.",
+      "critical": false
+    },
+    {
+      "id": "look",
+      "shot": "S01_SH02",
+      "state": 2,
+      "frames": 120,
+      "observed": {
+        "key.holder": "Rae",
+        "sign": "closed"
+      },
+      "scores": {
+        "face": 2,
+        "wardrobe": 2,
+        "set": 2,
+        "props": 2,
+        "light": 2,
+        "motion": 2
+      },
+      "omitted_reason": "Silent paper proxy. Sound reviewed in the cut.",
+      "critical": false
+    }
+  ],
+  "edit": {
+    "fps": 24,
+    "clips": [
+      {
+        "take": "wide",
+        "in": 12,
+        "out": 108
+      },
+      {
+        "take": "look",
+        "in": 0,
+        "out": 120
+      }
+    ],
+    "cues": {
+      "release": 95,
+      "look": 134,
+      "bell": 192
+    },
+    "before": [
+      [
+        "release",
+        "look"
+      ],
+      [
+        "look",
+        "bell"
+      ]
+    ],
+    "review": "PENDING"
+  }
+}

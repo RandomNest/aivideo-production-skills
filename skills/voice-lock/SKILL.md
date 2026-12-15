@@ -1,9 +1,9 @@
 ---
 name: voice-lock
 description: Use when defining a character’s vocal identity for dialogue, narration, or audio generation. Trigger when a character speaks, when generating voiceover, or when consistent vocal performance is required across scenes.
-invocation: After character-lock and before dialogue generation or audio synthesis.
 metadata:
-  version: 1.0.0
+  invocation: After character-lock and before recording production dialogue or audio synthesis.
+  version: "2.0.0"
   layer: continuity
 ---
 
@@ -74,7 +74,7 @@ Must include:
 4. Emotional Delivery Range
 5. Speech Pattern Constraints
 6. Forbidden Drift List
-7. (Optional) External Voice ID Reference
+7. Voice source ID, dry reference, permitted uses, processing limits and approval scope. Use an original or cleared source only.
 
 ---
 
@@ -209,3 +209,7 @@ Escalate to Judgment Tier if:
 - dialogue-consistency-check
 - cultural-check
 - qc-grader
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.

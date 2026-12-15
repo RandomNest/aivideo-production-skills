@@ -1,9 +1,9 @@
 ---
 name: narrative-red-team
 description: Use when stress-testing a story, scene, or arc for structural weakness, plot holes, artificial stakes, or convenience-driven events. Trigger when users mention "plot hole," "this feels weak," "stress test this," "is this believable," or before locking a draft.
-invocation: After structural drafting and before finalizing narrative progression or entering production.
 metadata:
-  version: 1.0.0
+  invocation: After structural drafting and before finalizing narrative progression or entering production.
+  version: "2.0.0"
   layer: validation
 ---
 
@@ -48,7 +48,7 @@ Before proceeding:
 1. Review BEATS_v###.md.
 2. Review SCENES_v###.csv.
 3. Review WORLD_STATE_v### if available.
-4. Review character-lock artifacts.
+4. Review character locks if available, otherwise the provisional cast brief.
 
 Understand the intended tone and genre.
 
@@ -157,3 +157,7 @@ Escalate to highest Judgment Tier if:
 - plausibility-auditor
 - audience-simulator
 - continuity-supervisor
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.

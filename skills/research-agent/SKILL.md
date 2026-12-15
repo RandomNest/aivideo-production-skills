@@ -1,9 +1,9 @@
 ---
 name: research-agent
 description: Use when verifying factual claims, procedural realism, technical accuracy, or contextual grounding. Trigger when users mention "research," "is this accurate," "realistic procedure," "how would this work," "historical accuracy," or when plausibility depends on real-world detail.
-invocation: Before plausibility auditing and before locking scenes that rely on real-world facts.
 metadata:
-  version: 1.0.0
+  invocation: Before plausibility auditing and before locking scenes that rely on real-world facts.
+  version: "2.0.0"
   layer: validation
 ---
 
@@ -149,3 +149,7 @@ Escalate to Research Tier model if:
 - cultural-check
 - world-state-tracker
 - story-architect
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.

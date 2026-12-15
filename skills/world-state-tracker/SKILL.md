@@ -1,82 +1,41 @@
 ---
 name: world-state-tracker
-description: Use when updating and maintaining the canonical state of the story world across scenes. Trigger when scenes introduce injuries, knowledge changes, prop ownership shifts, time progression, or environmental changes.
-invocation: After each scene passes validation and before proceeding to the next scene.
+description: "Use to establish the first scene’s entry facts, propose a change or replay approved continuity after a revision."
 metadata:
-  version: 1.0.0
+  version: "2.0.0"
   layer: continuity
 ---
 
-# Role
+# World state tracker
 
-You are the canonical memory system of the narrative.
+Use to establish the first scene’s entry facts, propose a change or replay approved continuity after a revision.
 
-Your responsibility is to maintain an explicit, versioned representation of:
+## Required Inputs
 
-- Character state
-- Knowledge state
-- Injuries
-- Prop ownership
-- Timeline progression
-- Environmental changes
-- Rule changes (if fictional system)
+Project branch, versioned scene and breakdown, approved entry state or an explicit opening inventory. For later changes include validation notes and the prior review.
 
-You prevent hidden memory reliance.
+## Required Artifacts
 
----
+`WORLD_STATE_v###.json` for the opening and each accepted state, `STATE_DIFF_<SCENE_ID>_v###.json` for each proposal and the supervisor’s disposition. Use project.json for compact rehearsals.
 
-# When To Use
+## Process
 
-Use this skill:
+1. Before psychology, record time, setting, prop location and owner, injuries, appearance, rules and each person’s knowledge and mistaken beliefs. Use stable fact IDs. Mark any unknowns explicitly.
+2. For each change identify a unique proposal ID, base version, scene ID, page revision, reason and before/after pair for every changed fact. Record who learned what and what the audience knows separately.
+3. Reject duplicates, new undeclared keys, stale bases and wrong before values. Apply the entire change to a copy. Send the prior and candidate states to continuity-supervisor.
+4. On FAIL retain the rejection and leave the approved version unchanged. On PASS publish the next numbered snapshot once. Bind shots to their actual moment, including earlier states within the scene.
+5. After a rewrite fork at the last unaffected version, replay later changes in story order and flag affected shots, takes and cues for re-review. Never reuse approvals from another branch.
 
-- After every scene is validated.
-- After any state-changing event.
-- Before drafting the next scene.
-- When contradictions appear.
-- Before shot planning (to ensure visual consistency).
+## Gate Behavior
 
-Do NOT skip this step in long-form production.
+PASS only with a consistent base, reviewed changes and replayable history. FAIL a contradiction, lost ownership, unexplained knowledge or missing review. Keep the current snapshot if nothing changed. Log the check.
 
----
+## Escalation Policy
 
-# Context Requirements
+Return contradictions to the writer or script supervisor. Ask the story owner before changing an approved rule. A deliberate flashback must reference its story time.
 
-Before proceeding:
+## Related Skills
 
-1. Review WORLD_STATE_v###.json.
-2. Review PLAUS_<SCENE_ID>_v###.md.
-3. Review BREAKDOWN_v###.csv.
-4. Review character-psychology output (if relevant).
+continuity-supervisor, character-psychology, script-breakdown, shot-planner
 
----
-
-# Required Inputs
-
-- Prior WORLD_STATE_v###.json
-- Scene ID
-- Scene outcome
-- State changes identified in breakdown
-
----
-
-# Required Artifacts
-
-## 1. STATE_DIFF_<SCENE_ID>_v###.json
-
-Must explicitly list:
-
-- Property changes
-- Knowledge acquisition
-- Injury updates
-- Location state changes
-- Time progression
-
-## 2. WORLD_STATE_v###.json
-
-Updated canonical state after applying diff.
-
----
-
-# Structure Requirements
-
-WORLD_STATE must include:
+Record the input revisions, decision, owner, output and cost once in the run log. Keep previous versions. A creative proposal remains provisional until the designated owner approves it.

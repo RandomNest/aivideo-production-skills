@@ -1,9 +1,9 @@
 ---
 name: character-psychology
 description: Use when evaluating whether a character’s decisions, reactions, or dialogue align with their established traits, trauma, motivations, and arc progression. Trigger when users mention "motivation," "character arc," "this feels out of character," "emotional consistency," or after major scene changes.
-invocation: After scene drafting or revision and before locking narrative progression.
 metadata:
-  version: 1.0.0
+  invocation: After scene drafting or revision and before locking narrative progression.
+  version: "2.0.0"
   layer: narrative
 ---
 
@@ -38,7 +38,7 @@ Do NOT use for dialogue polish alone.
 
 Before proceeding:
 
-1. Review CHAR_*_LOCK_v### artifacts.
+1. Review the provisional cast brief on a first pass. Recheck against CHAR_*_LOCK_v### once approved.
 2. Review prior WORLD_STATE_v###.
 3. Review previous scene outcomes.
 4. Identify character’s stated long-term objective.
@@ -49,8 +49,8 @@ Before proceeding:
 # Required Inputs
 
 - Scene text or structured scene summary
-- Character lock artifact
-- Prior world state (if exists)
+- Cast brief or existing character lock
+- Opening or prior approved world state
 - Arc notes (if present)
 
 ---
@@ -149,3 +149,7 @@ Escalate to Judgment Tier if:
 - audience-simulator
 - dialogue-consistency-check
 - continuity-supervisor
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.

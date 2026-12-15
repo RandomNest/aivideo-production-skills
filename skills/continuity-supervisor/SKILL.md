@@ -1,9 +1,9 @@
 ---
 name: continuity-supervisor
 description: Use when verifying cross-scene consistency across character locks, set locks, world state, and timeline. Trigger when users mention "continuity issue," "this contradicts earlier," "is this consistent," or before locking an act or sequence.
-invocation: After world-state update and before production-level shot planning or final narrative lock.
 metadata:
-  version: 1.0.0
+  invocation: Review a candidate state before publishing it or planning shots.
+  version: "2.0.0"
   layer: continuity
 ---
 
@@ -28,7 +28,7 @@ You ensure the system behaves as one coherent world.
 
 Use this skill:
 
-- After world-state-tracker updates.
+- After world-state-tracker proposes a change.
 - Before shot planning.
 - Before act lock.
 - When drift is suspected.
@@ -55,7 +55,7 @@ Before proceeding:
 # Required Inputs
 
 - Scene ID (or range)
-- Current WORLD_STATE
+- Approved entry WORLD_STATE, diff and unpublished candidate
 - Relevant lock artifacts
 - Prior scene summaries
 
@@ -87,7 +87,7 @@ Must include:
 4. Verify prop ownership continuity.
 5. Validate injury persistence.
 6. Confirm timeline coherence.
-7. Detect contradictions across scenes.
+7. Detect contradictions across scenes. Record PASS or FAIL on the proposal. Only PASS may advance the approved state.
 
 ---
 
@@ -154,3 +154,7 @@ Escalate to Judgment Tier if:
 - character-psychology
 - plausibility-auditor
 - qc-grader
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.

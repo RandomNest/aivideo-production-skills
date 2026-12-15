@@ -1,0 +1,18 @@
+{
+  "tier": "B",
+  "attempts_used": 1,
+  "resources": {
+    "project_cents": {
+      "cap": 1000,
+      "spent": 600,
+      "reserved": 100,
+      "next": 120
+    },
+    "gpu_seconds": {
+      "cap": 600,
+      "spent": 200,
+      "reserved": 90,
+      "next": 120
+    }
+  }
+}

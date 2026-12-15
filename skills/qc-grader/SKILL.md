@@ -1,181 +1,40 @@
 ---
 name: qc-grader
-description: Use when evaluating generated visual or audio output for consistency, drift, technical artifacts, and lock compliance. Trigger after proxy or final render attempts.
-invocation: After generation and before acceptance or regeneration.
+description: "Use to inspect one proxy or final take against the intended moment, identity, performance and technical constraints before selecting it."
 metadata:
-  version: 1.0.0
+  version: "2.0.0"
   layer: production
 ---
 
-# Role
+# Qc grader
 
-You are the quality enforcement gate.
+Use to inspect one proxy or final take against the intended moment, identity, performance and technical constraints before selecting it.
 
-Your responsibility is to objectively score generated output against:
+## Required Inputs
 
-- Lock adherence
-- Visual continuity
-- Facial consistency
-- Environmental stability
-- Technical integrity
+Take ID and source, shot ID and tier, approved references, expected state at this moment, generation package and playback context.
 
-You prevent silent degradation across scenes.
+## Required Artifacts
 
-You do not make creative changes.
-You enforce standards.
+`QC_BATCH_<TARGET>_v###.csv` with shot_id,take_id,attempt_number,state,scores_json,omitted_reason,critical,verdict,notes. Cite frames and the specific defect.
 
----
+## Process
 
-# When To Use
+1. Watch at speed with sound, then inspect the entry, turn, exit and suspected problem frames. Compare identity, expression, geometry, contact, lighting, motion, dialogue timing and reference details.
+2. Score each applicable category face, wardrobe, set, props, light, motion and audio. Use 2 for compliant, 1 for minor issues and 0 for severe defects. Explain each omission. Never omit a failed or uninspected required category.
+3. FAIL first for any zero, critical narrative or performance defect, broken lock or contradictory observed fact. Otherwise divide points by twice the number of applicable categories. Below 90% for A, 80% for B or 70% for C return FIX. Compare without rounding.
+4. Record the exact repair and recheck a new take or derivative. A passing shot still needs review in the assembled cut.
 
-Use this skill:
+## Gate Behavior
 
-- After every generation attempt.
-- Before approving proxy output.
-- Before escalating to final resolution.
-- When drift suspected.
-- After regen-analyzer updates rules.
+PASS only a complete inspection meeting the numeric target without a veto. Hold incomplete evidence. FIX goes to repair and fresh QC. FAIL requires diagnosis before another attempt.
 
-Never skip QC in scaled production.
+## Escalation Policy
 
----
+Return correctable timing to editorial. Send repeated failures to regen-analyzer. Hold every resubmission for a fresh budget check.
 
-# Context Requirements
+## Related Skills
 
-Before proceeding:
+sequence-review, regen-analyzer, budget-gates, finishing
 
-1. Review GENPACK_<SHOT_ID>_v###.
-2. Review relevant locks.
-3. Review WORLD_STATE_v###.
-4. Review SHOTLIST entry.
-5. Confirm hero_tier classification.
-
----
-
-# Required Inputs
-
-- Generated output (video/image/audio)
-- Relevant lock artifacts
-- Shot plan
-- World state
-- Resolution tier
-
----
-
-# Required Artifacts
-
-## QC_BATCH_<SCENE_OR_RUN>_v###.csv
-
-Each row must include:
-
-- shot_id
-- attempt_number
-- face_consistency (0–2)
-- wardrobe_consistency (0–2)
-- set_continuity (0–2)
-- prop_accuracy (0–2)
-- lighting_consistency (0–2)
-- motion_integrity (0–2)
-- audio_consistency (if applicable) (0–2)
-- total_score
-- verdict (PASS / FIX / FAIL)
-- notes
-
----
-
-# Scoring Rubric
-
-0 = Severe violation  
-1 = Minor drift or technical issue  
-2 = Fully compliant  
-
-Default PASS threshold:
-- Hero-tier A: ≥ 12
-- Hero-tier B: ≥ 10
-- Hero-tier C: ≥ 8
-
-(Adjustable per project.)
-
----
-
-# Process
-
-1. Compare facial structure to character-lock.
-2. Compare wardrobe to baseline.
-3. Confirm set anchors visible.
-4. Validate lighting direction and tone.
-5. Confirm props match world-state.
-6. Evaluate motion coherence.
-7. Evaluate audio consistency (if applicable).
-8. Calculate total score.
-9. Assign verdict.
-
----
-
-# Evaluation Checklist
-
-- No face reshaping.
-- No wardrobe swap.
-- No added background characters.
-- No missing anchor props.
-- Lighting consistent with set-lock.
-- Emotional expression matches shot plan.
-- No technical artifacts.
-- No unexplained visual shifts.
-
----
-
-# Gate Behavior
-
-FAIL if:
-
-- Any category scores 0.
-- Total score below threshold.
-- Lock violation present.
-- World-state contradiction visible.
-- Facial identity drift detected.
-
-FIX if:
-- Minor issues present but salvageable.
-
-PASS when:
-- Output adheres to locks.
-- No drift visible.
-- Technical integrity acceptable.
-
----
-
-# Escalation Policy
-
-Escalate to Vision Tier if:
-
-- Visual ambiguity difficult to evaluate.
-- Multiple characters interacting with motion complexity.
-- Subtle facial drift unclear.
-
-Escalate to Judgment Tier if:
-- Emotional alignment ambiguous.
-- Narrative clarity impacted.
-
----
-
-# Common Failure Modes
-
-- Subtle facial morphing.
-- Eye color shift.
-- Missing scar or signature marker.
-- Lighting temperature change.
-- Prop disappearance.
-- Character height inconsistency.
-- Background clutter drift.
-- Audio tone shift.
-
----
-
-# Related Skills
-
-- prompt-packager
-- regen-analyzer
-- cost-optimizer
-- continuity-supervisor
-- model-router
+Record the input revisions, decision, owner, output and cost once in the run log. Keep previous versions. A creative proposal remains provisional until the designated owner approves it.

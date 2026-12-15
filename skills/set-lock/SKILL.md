@@ -1,9 +1,9 @@
 ---
 name: set-lock
 description: Use when defining a location’s immutable visual and environmental constraints. Trigger when a new location is introduced or before generating visuals in a recurring environment.
-invocation: After script-breakdown identifies a new location and before shot planning or prompt generation.
 metadata:
-  version: 1.0.0
+  invocation: After script-breakdown identifies a new location and before shot planning or prompt generation.
+  version: "2.0.0"
   layer: continuity
 ---
 
@@ -213,3 +213,7 @@ Escalate to Vision Tier if:
 - prompt-packager
 - qc-grader
 - storyboard-generator
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.

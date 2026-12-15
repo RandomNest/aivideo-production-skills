@@ -1,9 +1,9 @@
 ---
 name: plausibility-auditor
 description: Use when evaluating whether events, behaviors, logistics, and escalation feel realistic within the story’s internal and external logic. Trigger when users mention "is this believable," "does this make sense," "realistic reaction," "logistically possible," or after research validation.
-invocation: After research-agent and before locking scenes for production.
 metadata:
-  version: 1.0.0
+  invocation: After research-agent and before locking scenes for production.
+  version: "2.0.0"
   layer: validation
 ---
 
@@ -80,11 +80,11 @@ Must include:
 
 # Scoring Rubric
 
-0 = Implausible / Contradictory  
-1 = Questionable / Requires clarification  
-2 = Realistic within genre constraints  
+0 = Implausible / Contradictory
+1 = Questionable / Requires clarification
+2 = Realistic within genre constraints
 
-Default PASS threshold: ≥ 7  
+Default PASS threshold: ≥ 7
 
 (Threshold configurable per project.)
 
@@ -177,3 +177,7 @@ Escalate to Judgment Tier if:
 - narrative-red-team
 - cultural-check
 - continuity-supervisor
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.

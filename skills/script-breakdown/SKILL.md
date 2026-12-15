@@ -1,9 +1,9 @@
 ---
 name: script-breakdown
 description: Use when converting structured scenes into production-aware components. Trigger when the user mentions "breakdown," "extract characters," "list props," "location list," "continuity risks," or preparing scenes for locking and production.
-invocation: After story-architect produces a structured scene list and before lock generation or shot planning.
 metadata:
-  version: 1.0.0
+  invocation: After story-architect produces a structured scene list and before lock generation or shot planning.
+  version: "2.0.0"
   layer: narrative
 ---
 
@@ -161,3 +161,7 @@ Escalate to Judgment Tier if:
 - world-state-tracker
 - continuity-supervisor
 - shot-planner
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.

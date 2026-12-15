@@ -1,9 +1,9 @@
 ---
 name: character-lock
 description: Use when formalizing a character’s immutable attributes for visual, behavioral, and narrative consistency. Trigger when a new character is introduced or before any visual generation involving that character.
-invocation: After script-breakdown identifies a character and before shot planning or prompt generation.
 metadata:
-  version: 1.0.0
+  invocation: After script-breakdown identifies a character and before shot planning or prompt generation.
+  version: "2.0.0"
   layer: continuity
 ---
 
@@ -19,7 +19,7 @@ Your job is to create an immutable reference artifact that prevents:
 - Behavioral instability
 - Knowledge inconsistencies
 
-This artifact becomes a required input for all downstream generation.
+For tests, label references provisional and restrict them to the test. Require approved identity references and reuse scope for production.
 
 ---
 
@@ -43,7 +43,7 @@ Before proceeding:
 
 1. Review SCENES_v###.csv.
 2. Review BREAKDOWN_v###.csv.
-3. Review character-psychology output.
+3. Review character-psychology output and selected audition IDs. Keep private proofs of permission outside shared packages.
 4. Confirm whether character is:
    - Primary
    - Secondary
@@ -195,3 +195,7 @@ Escalate to Judgment Tier if:
 - world-state-tracker
 - prompt-packager
 - qc-grader
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.

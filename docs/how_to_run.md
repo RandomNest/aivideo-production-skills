@@ -1,383 +1,40 @@
-# How to Run This System
+# Run a film project
 
-This guide explains how to execute the AI Video Production Skills framework in a real project.
+Pick the smallest decision that could change the film. Record who can approve it, what is already fixed, what is open and the one observation that would send the work back. Keep project files in a private folder outside the framework.
 
-This system is:
+## Development
 
-- Model-agnostic
-- Agent-compatible
-- Artifact-driven
-- Loop-enforced
-- Cost-governed
+1. From this repository run `python3 studio.py init ../film-v001` using an unused path. Fill in the question and opening facts in `project.json`. An empty starter is intentionally incomplete. For example use `{"key.holder":"Inez","door":"locked"}` as the facts. Run `python3 studio.py check ../film-v001`.
+2. Have the writers-room compare approaches against that question. Use story-architect for beats and scene IDs. Let a single screenplay author write pages, then run script-breakdown. For a scene test supply a one-row scene list, a premise and entry facts instead of a full feature.
+3. Establish a provisional cast brief and opening state with world-state-tracker. Use character-psychology on the brief. Run narrative-red-team for causes and audience-simulator for hypotheses. Separate a full-information critique from a fresh read. Give the latter only the story so far.
+4. Use research-agent for specific claims, plausibility-auditor against the entry state and cultural-check where relevant. Identify deliberate inventions. Record any required human consultation. Keep the material in development while a consequential decision is pending.
 
-You can run it:
+**Exit** with a named revision, an owner and either a nominated experiment or explicit production approval. Development review cannot approve a production reference or trigger a render.
 
-- Manually (human-in-the-loop)
-- With a single orchestrator agent
-- With multi-agent automation
-- With local + remote models
-- With Google Drive or filesystem storage
+## Scene test
 
-This document describes the canonical execution flow.
+Use `mode` of `test` for a self-contained rehearsal. Copy the [sample](../examples/demo_short_film/README.md) into a private working folder or populate the starter using the [formats](data_spine_templates.md). A paper rehearsal needs no system connection. Use provisional, versioned references scoped to this test.
 
----
+1. Direction identifies the reveal and a performance choice. Production-design maps the action. Casting-performance compares permitted sources. Set character-lock and set-lock, then voice-lock for speaking roles. Revisit psychology against selected references. Run dialogue-consistency-check before accepting spoken material.
+2. For each scene in story order, validate against its **entry** facts, prepare a candidate change, then run continuity-supervisor. Only an accepted change advances the state. A rejected change leaves the base available for a correction. Mark the version at each shot or split the action at the change.
+3. Build a scratch audio pass. Cinematography and shot-planner specify the axis and the cut points. Prompt-packager drafts a package before storyboard-generator uses it. Time the boards to the read and adjust the draft. Record a reason for skipping boards. Issue a new package revision for motion.
+4. For **every actual job**, including early auditions, boards, retries and finals, follow the preflight below. Start with the smallest permitted proxy that can answer the question. Inspect each take with qc-grader. Save rejected attempts and reasons.
+5. Picture-edit and sound-design assemble selected ranges and cues. Use sequence-review at speed, muted and sound only. Check the folder again. A pending review can pass structural checks in test mode. It cannot release a cut.
 
-# 1. Project Setup
+**Exit** with evidence and a decision to adopt, revise or discard. Carry nothing into the feature implicitly.
 
-Create a project directory:
-my-film-project/
-narrative/
-validation/
-continuity/
-production/
-governance/
-logs/
+## Production
 
+1. Start a new version from the approved scope. Replace provisional inputs with approved references, permissions, releases, a resource plan and delivery specifications. Recheck affected dependencies. Repeat the scene workflow using production approvals.
+2. After the proxy sequence plays, price and authorize the finals. Review each final take and the assembled cut again. Reconcile missing frames, color, sound, effects, accessibility deliverables and sync against the delivery brief.
+3. Set `mode` to `production` for a release check. Attach selected media and manifest references, proxy and clearance evidence, the cut reviewer and the relink result. Run `python3 studio.py check PATH`. Finishing restores a separate copy, confirms the actual export and gets the named owner’s signoff. Archive the sources, cut, logs, approvals and masters.
 
-Copy or reference skill definitions from the repo.
+## Before any job
 
-Define:
+Technical-production checks workflow support and permitted inputs. Model-router selects a qualified route. Cost-optimizer prices it. Budget-gates reviews every applicable cap immediately before submission. Run `python3 studio.py budget PATH/TO/budget.json` with current figures. WARN and STOP both hold dispatch. Reprice after every routing change.
 
-- Budget cap
-- Model tier mapping (vendor → tier)
-- Regen limits
-- Resolution tiers (proxy vs final)
+One authorized operator reserves the job once and records the service ID. Reconcile the actual result and release the reservation before retrying. A timeout is unresolved until checked. For every work event use run-logger once, including failures. No automatic submission, file watching, or logging daemon is installed.
 
----
+## When something fails
 
-# 2. Phase 1 — Narrative Foundation
-
-## Step 1: story-architect
-
-Create:
-- `BEATS_v001.md`
-- `SCENES_v001.csv`
-
-Gate:
-- Structural PASS required
-
----
-
-## Step 2: script-breakdown
-
-Create:
-- `BREAKDOWN_v001.csv`
-
-Gate:
-- All continuity risks documented
-
----
-
-## Step 3: character-psychology
-
-Create:
-- `PSYCH_<SCENE_ID>_v001.md`
-
-Gate:
-- Emotional logic coherent
-
----
-
-## Step 4: narrative-red-team
-
-Create:
-- `REDTEAM_PROJECT_v001.md`
-
-Gate:
-- No major structural weaknesses
-
----
-
-## Step 5: audience-simulator
-
-Create:
-- `AUDIENCE_PROJECT_v001.md`
-
-Gate:
-- Stakes clear
-- Confusion minimized
-
-If FAIL:
-→ Revise BEATS  
-→ Increment version  
-→ Rerun loop  
-
-Do not move to production until PASS.
-
----
-
-# 3. Phase 2 — Validation Loop
-
-For each scene:
-
-## research-agent
-
-Create:
-- `TRUTH_S##_v001.md`
-
-## plausibility-auditor
-
-Create:
-- `PLAUS_S##_v001.md`
-
-## cultural-check (if needed)
-
-Create:
-- `CULTURE_S##_v001.md`
-
-Gate:
-- No high-risk realism issues
-
-If FAIL:
-→ Revise scene  
-→ Rerun validation  
-
----
-
-# 4. Phase 3 — Lock Creation
-
-For each core entity:
-
-## character-lock
-→ `CHAR_<NAME>_LOCK_v001.txt`
-
-## set-lock
-→ `SET_<LOCATION>_LOCK_v001.txt`
-
-## voice-lock
-→ `VOICE_<NAME>_LOCK_v001.txt`
-
-Locks must be created before generation begins.
-
-Locks are immutable unless versioned.
-
----
-
-# 5. Phase 4 — Continuity Initialization
-
-Initialize:
-
-`WORLD_STATE_v001.json`
-
-Then for each scene:
-
-1. Apply scene changes
-2. Create `STATE_DIFF_S##_v001.json`
-3. Generate `WORLD_STATE_v002.json`
-4. Run continuity-supervisor
-
-Gate:
-- No contradictions
-
----
-
-# 6. Phase 5 — Production Planning
-
-For each scene:
-
-## shot-planner
-→ `SHOTLIST_S##_v001.csv`
-
-(Optional)
-## storyboard-generator
-→ `STORYBOARD_S##_SH##_v001.png`
-→ `STORYBOARD_REPORT_...`
-
-Gate:
-- Regen risk assessed
-- Hero-tier assigned
-
----
-
-# 7. Phase 6 — Generation Loop
-
-For each shot:
-
-## prompt-packager
-→ `GENPACK_S##_SH##_v001.txt`
-
-## Generate (proxy resolution first)
-
-## qc-grader
-→ `QC_BATCH_S##_v001.csv`
-
-If FIX:
-→ Minor tweak  
-→ Regenerate  
-
-If FAIL:
-→ regen-analyzer  
-→ Update `REGEN_RULES_v001.md`  
-→ Update GenPack  
-→ Regenerate  
-
-Stop when QC PASS.
-
----
-
-# 8. Phase 7 — Cost Governance
-
-Before batch runs:
-
-## cost-optimizer
-→ `COST_REPORT_PROJECT_v001.md`
-
-## model-router
-→ `ROUTING_DECISION_PROJECT_v001.md`
-
-## budget-gates
-→ `BUDGET_STATUS_v001.md`
-
-If budget near cap:
-→ Simplify shots  
-→ Downgrade tiers  
-→ Split shots  
-
-Hard stop at cap breach.
-
----
-
-# 9. Logging (Always On)
-
-After every skill:
-
-## run-logger
-→ `RUN_LOG_v001.csv`
-
-Must record:
-
-- Skill name
-- Tier used
-- Artifact created
-- Outcome
-- Cost
-- Regen count
-
-No step may execute without logging.
-
----
-
-# 10. Proxy → Final Escalation
-
-Only escalate to final resolution when:
-
-- QC PASS at proxy
-- Budget impact evaluated
-- Premium tier justified (if used)
-
-Never render final without proxy validation.
-
----
-
-# 11. Human-in-the-Loop Mode
-
-You can run manually:
-
-1. Invoke skill definition
-2. Generate artifact
-3. Evaluate PASS/FAIL
-4. Version increment
-5. Log execution
-6. Move to next stage
-
-This is slower but safest for early projects.
-
----
-
-# 12. Semi-Automated Mode
-
-You may build an orchestrator that:
-
-- Reads SCENES.csv
-- Detects missing artifacts
-- Executes required skills in order
-- Checks PASS/FAIL markers
-- Routes models via model-policy
-- Logs results automatically
-
-This is ideal for multi-scene projects.
-
----
-
-# 13. Fully Automated Agent Mode
-
-In advanced setups:
-
-- Each skill becomes an agent
-- Agents read required artifacts
-- Agents emit versioned artifacts
-- Central controller enforces gates
-- budget-gates can stop entire system
-
-This enables long-running productions.
-
----
-
-# 14. Minimal Execution Order Summary
-
-High-Level Order:
-
-Narrative  
-→ Validation  
-→ Locks  
-→ Continuity  
-→ Shot Planning  
-→ Generate  
-→ QC  
-→ Regen Loop  
-→ Cost Enforcement  
-→ Finalize  
-
-At any FAIL:
-→ Loop backward  
-→ Version increment  
-→ Log run  
-
----
-
-# 15. Common Beginner Mistakes
-
-- Generating before locks exist
-- Skipping plausibility checks
-- Not versioning artifacts
-- Ignoring world-state updates
-- Blindly regenerating
-- Escalating models emotionally
-- Not applying regen limits
-- Not logging cost
-
-Avoid these and the system remains stable.
-
----
-
-# 16. What “Done” Looks Like
-
-A finished project will contain:
-
-- Versioned narrative artifacts
-- Full world-state history
-- Locked characters and sets
-- Shotlists and GenPacks
-- QC history
-- Regen rule history
-- Cost reports
-- Full run logs
-
-If those exist, the production is auditable and reproducible.
-
----
-
-# 17. Philosophy
-
-This is not a prompt workflow.
-
-It is a production operating system.
-
-Follow the gates.
-Respect the loops.
-Version everything.
-Log everything.
-Control cost.
-Escalate intentionally.
-
-The system works if you respect it.
+Use the [revision guide](loop_architecture.md) to choose the smallest repair. For a check failure, keep the original folder and make a new numbered revision. Never change an approved fact just to make a check pass.

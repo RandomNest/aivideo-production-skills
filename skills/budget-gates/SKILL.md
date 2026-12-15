@@ -1,174 +1,40 @@
 ---
 name: budget-gates
-description: Use when enforcing hard spending limits, regen attempt caps, or tier escalation ceilings. Trigger when projected or actual costs approach defined thresholds.
-invocation: After cost-optimizer projection or when regen count exceeds limits.
+description: "Use before reserving any render, audition, retry, paid analysis or final, including a FIX resubmission."
 metadata:
-  version: 1.0.0
+  version: "2.0.0"
   layer: governance
 ---
 
-# Role
+# Budget gates
 
-You are the financial safety system.
+Use before reserving any render, audition, retry, paid analysis or final, including a FIX resubmission.
 
-Your responsibility is to:
+## Required Inputs
 
-- Enforce hard budget caps.
-- Stop runaway regeneration loops.
-- Prevent silent tier escalation.
-- Force structural simplification when necessary.
+Chosen workflow, priced request, tier, attempts already submitted, approved caps, settled usage and unresolved reservations for every governed resource.
 
-You do not suggest.
-You enforce.
+## Required Artifacts
 
----
+`BUDGET_STATUS_v###.md` listing scope, resource, units, spent, outstanding, proposed, limit, attempts, decision and owner. Use studio.py budget for a local calculation.
 
-# When To Use
+## Process
 
-Use this skill:
+1. Lock the ledger or assign one operator. Use integer base units. Include project caps and any configured scene and shot limits. Treat missing required pricing as blocked.
+2. Count the first submission as attempt one. A defaults to three total attempts and B/C to two per shot and stage. If used reaches the limit, STOP before the next one. Analyze two consecutive unsuccessful attempts before continuing.
+3. Calculate spent + reserved + next for each cap. At or above 100% STOP. From 90% up to 100% WARN and hold for reforecast and owner review. Otherwise PASS. The strongest decision wins.
+4. Check workflow permission and tier quotas separately. Reserve each authorized job once. Reconcile its reservation against actual cost even on failure. Never resubmit an unknown job.
 
-- After cost projection.
-- When total spend approaches cap.
-- When regen attempts exceed threshold.
-- When premium tier usage exceeds quota.
-- Before escalating resolution.
+## Gate Behavior
 
-Never bypass this skill in scaled production.
+PASS only inside every limit with documented authority. WARN holds dispatch. STOP blocks it. No wording in another skill can override a stop.
 
----
+## Escalation Policy
 
-# Context Requirements
+Reprice a simpler plan or record the owner’s new versioned limit. Preserve attempt history across routing and prompt changes. Run the check again.
 
-Before proceeding:
+## Related Skills
 
-1. Review COST_REPORT_<TARGET>_v###.
-2. Review regen counts.
-3. Review tier usage distribution.
-4. Confirm defined budget cap.
-5. Confirm per-scene and per-shot caps.
+cost-optimizer, model-router, regen-analyzer, technical-production
 
----
-
-# Required Inputs
-
-- Budget cap (total)
-- Budget cap (per scene)
-- Budget cap (per shot)
-- Regen attempt limit
-- Tier usage limits
-- Current spend
-- Projected spend
-
----
-
-# Required Artifacts
-
-## BUDGET_STATUS_v###.md
-
-Must include:
-
-- Current Spend
-- Projected Spend
-- Percent of Budget Used
-- Regen Count by Shot
-- Tier Usage Breakdown
-- Violations Detected (YES / NO)
-- Enforcement Actions
-
----
-
-# Enforcement Rules
-
-## Total Budget
-
-If projected spend > 100% cap:
-→ HARD STOP
-
-If projected spend > 90% cap:
-→ Warning + require cost-optimizer revision
-
----
-
-## Per-Shot Regen
-
-If regen_count > configured limit (e.g., 3):
-→ Freeze shot
-→ Require regen-analyzer
-→ Possibly simplify shot
-
----
-
-## Premium Tier Usage
-
-If premium-tier usage > defined quota:
-→ Force reallocation via model-router
-→ Require justification
-
----
-
-## Escalation Controls
-
-Premium escalation allowed only if:
-- Hero-tier A
-- QC failure persists
-- Cost impact documented
-
----
-
-# Gate Behavior
-
-FAIL if:
-
-- Budget cap exceeded.
-- Regen limit exceeded without analyzer.
-- Tier escalation unjustified.
-- Spend undocumented.
-
-PASS when:
-
-- Spend within cap.
-- Regen attempts controlled.
-- Tier usage rational.
-- Enforcement documented.
-
----
-
-# Escalation Policy
-
-Escalate to:
-
-Cost-optimizer if:
-- Over budget.
-
-Shot-planner if:
-- Complexity driving cost.
-
-Regen-analyzer if:
-- Failure loop detected.
-
-Model-router if:
-- Tier misuse detected.
-
-Human review if:
-- Hard stop triggered repeatedly.
-
----
-
-# Common Failure Modes
-
-- “Just one more regen.”
-- Silent tier escalation.
-- Ignoring regen multiplier.
-- Rendering everything final-tier.
-- Not enforcing per-shot caps.
-- No documentation of spend.
-
----
-
-# Related Skills
-
-- cost-optimizer
-- model-router
-- regen-analyzer
-- shot-planner
-- qc-grader
+Record the input revisions, decision, owner, output and cost once in the run log. Keep previous versions. A creative proposal remains provisional until the designated owner approves it.

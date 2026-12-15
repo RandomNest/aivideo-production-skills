@@ -1,9 +1,9 @@
 ---
 name: shot-planner
 description: Use when converting validated scenes into structured, cost-aware, drift-resistant shot lists. Trigger when users mention "shot list," "coverage," "camera plan," "break into shots," or before prompt generation.
-invocation: After continuity-supervisor PASS and before prompt-packager.
 metadata:
-  version: 1.0.0
+  invocation: After continuity-supervisor PASS and before prompt-packager.
+  version: "2.0.0"
   layer: production
 ---
 
@@ -71,7 +71,7 @@ Each row must include:
 - scene_id
 - duration_s
 - camera_type (close_up / medium / wide / over_shoulder / etc.)
-- blocking summary
+- blocking_summary
 - set_id
 - char_ids
 - hero_tier (A / B / C)
@@ -84,7 +84,7 @@ Each row must include:
 # Process
 
 1. Identify emotional beats.
-2. Segment into minimal shot units.
+2. Segment into shots and assign each entry state and action cue in notes. Record axis, look direction and edit handles. Split on state changes or mark their exact frames.
 3. Avoid excessive micro-shots.
 4. Anchor hero shots (face-critical).
 5. Minimize multi-character complexity where possible.
@@ -185,3 +185,7 @@ Escalate to Judgment Tier if:
 - cost-optimizer
 - storyboard-generator
 - qc-grader
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.
