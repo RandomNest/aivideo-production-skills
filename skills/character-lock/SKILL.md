@@ -136,6 +136,20 @@ Explicitly list what may NOT change without scene justification:
 
 ---
 
+## Reference Sheet and LoRA
+
+If the character will be trained into a LoRA:
+
+- Get the owner’s approval of one master face before making the sheet.
+- Cover expressions as well as angles. Include neutral, happy, worried, angry and sad when the story allows. A sheet of calm faces trains a calm character.
+- Vary clothing, light and framing so the training does not attach them to the face.
+- Hold back a few images. Never train on them. Judge the result against them.
+- Check that the terms of every image source allow training use.
+- Test in a new scene, at more than one strength, before accepting. Record the working strength in the lock.
+- When related characters share a scene, check that one face does not leak into the other.
+
+---
+
 # Evaluation Checklist
 
 - Visual descriptors are specific.

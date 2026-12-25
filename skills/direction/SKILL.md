@@ -24,6 +24,7 @@ Pages, audience question, entry and exit facts, performance constraints and avai
 2. Mark who can see and hear whom at each beat. Draw the path of a consequential prop. Stage the scene once in a continuous wide.
 3. Direct two readings using verbs, such as reassure versus distract. Change only one variable. Specify where to hold a listener instead of cutting to the speaker.
 4. Name the information that must stay outside frame or off the soundtrack until the reveal. Give the editor a timing test.
+5. Open the [scene document](../../docs/scene_document.md) with this pass. Camera, light, design, edit and sound plans follow it.
 
 ## Gate Behavior
 

@@ -2,7 +2,9 @@
 
 A filmmaking workflow for writers, directors, editors and the agents working with them. Start with a creative question. Carry the answer through the shot plan, the soundtrack and a cut you can reopen.
 
-**Try the nine-second scene.** An apprentice expects the morning tickets. Her boss hands her the shop key. If the bell rings before she looks up, the sound gives away the promotion. The [Opening Hours rehearsal](examples/demo_short_film/README.md) lets you break the edit and see exactly which check catches it.
+This is the film agency of Artificial Human Films, shared so anyone can use it. It works for any film. All examples are invented.
+
+**Try the nine-second scene.** An apprentice expects the polish tin. Her boss hands her the shop key. If the bell rings before she looks up, the sound gives away the promotion. The [Opening Hours rehearsal](examples/demo_short_film/README.md) lets you break the edit and see exactly which check catches it.
 
 ```sh
 python3 studio.py check examples/demo_short_film

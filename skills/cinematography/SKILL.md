@@ -24,6 +24,7 @@ Director’s beats, set plan, aspect ratio proposal, reference views and intende
 2. Sketch camera and actor positions. For each adjacent pair record screen direction, look room, relative scale and matched action. Motivate any axis crossing with a visible move.
 3. Test faces, hands and shadow direction on both sides. State viewing crop and working margins. Keep a safe static alternative to risky motion.
 4. Compare ungraded proxy frames at the cut. Remove decorative coverage that neither reveals nor withholds information.
+5. For the shot that carries the change, compare at least two positions in a plan or gray preview. State what each tells the audience. Ease of generation may break a tie. It never decides alone.
 
 ## Gate Behavior
 

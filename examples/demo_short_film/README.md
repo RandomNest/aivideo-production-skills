@@ -2,7 +2,7 @@
 
 A nine-second paper edit. All costs, observations and scores are invented test data. There are no rendered frames or viewer results.
 
-**Creative choice.** The first draft had Inez open the shop. It gave her the last action and left Rae waiting for orders. In [the revision](scene.fountain), Inez treats the promotion like an ordinary morning. Try her line while she is still sorting tickets. Rae understands when she sees the empty hook. Leave the bell off screen.
+**Creative choice.** The first draft had Inez open the shop. It gave her the last action and left Rae waiting for orders. In [the revision](scene.fountain), Inez treats the promotion like an ordinary morning. Try her line while she is still sorting polish tins. Rae understands when she sees the empty hook. Leave the bell off screen.
 
 **Test references.** The brass key has a blue cord. Rae wears a white apron and opens her right hand. Inez keeps a fingertip on the cord until the last frame of the wide. The empty hook sits camera left of the frosted door. Keep the shop sign closed in both visible shots. Inez speaks quietly with her attention on the next repair. Use a cleared scratch voice for a future read.
 

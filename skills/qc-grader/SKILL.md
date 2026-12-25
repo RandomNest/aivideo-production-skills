@@ -12,7 +12,7 @@ Use to inspect one proxy or final take against the intended moment, identity, pe
 
 ## Required Inputs
 
-Take ID and source, shot ID and tier, approved references, expected state at this moment, generation package and playback context.
+Take ID and source, shot ID and tier, approved references, expected state at this moment, the set’s countable checklist and, for a recurring set, its guide view, generation package and playback context.
 
 ## Required Artifacts
 
@@ -20,10 +20,11 @@ Take ID and source, shot ID and tier, approved references, expected state at thi
 
 ## Process
 
-1. Watch at speed with sound, then inspect the entry, turn, exit and suspected problem frames. Compare identity, expression, geometry, contact, lighting, motion, dialogue timing and reference details.
+1. Watch at speed with sound, then inspect the entry, turn, exit and suspected problem frames. Compare identity, expression, geometry, contact, lighting, motion, dialogue timing and reference details. For a set, go through the countable checklist line by line. Write the number you see, not “matches”. Mark items out of frame as not visible. One wrong count or shape is a broken lock.
 2. Score each applicable category face, wardrobe, set, props, light, motion and audio. Use 2 for compliant, 1 for minor issues and 0 for severe defects. Explain each omission. Never omit a failed or uninspected required category.
 3. FAIL first for any zero, critical narrative or performance defect, broken lock or contradictory observed fact. Otherwise divide points by twice the number of applicable categories. Below 90% for A, 80% for B or 70% for C return FIX. Compare without rounding.
 4. Record the exact repair and recheck a new take or derivative. A passing shot still needs review in the assembled cut.
+5. Use a reviewer who did not make the image. If you work alone, record that independent review is missing. When the owner rejects something that passed, tighten the checklist and grade the whole batch again.
 
 ## Gate Behavior
 

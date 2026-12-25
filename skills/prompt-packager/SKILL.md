@@ -83,6 +83,8 @@ Order must not change.
 
 # Process
 
+Start from a checked [scene document](../../docs/scene_document.md). Return the shot if a heading is blank.
+
 1. Insert approved STYLE lock when present, otherwise mark style unspecified.
 2. Insert SET lock verbatim.
 3. Insert relevant CHAR locks verbatim.

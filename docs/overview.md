@@ -1,6 +1,6 @@
 # Department index
 
-Use the [run guide](how_to_run.md) to select assignments. This directory groups skills by purpose. The same person may perform multiple passes. Keep the author, reviewer and decision owner clear.
+Use the [run guide](how_to_run.md) to select assignments. This directory groups skills by purpose. The same person may perform multiple passes. Keep the author, reviewer and decision owner clear. Direction, camera, light, design, edit and sound plans merge into one [scene document](scene_document.md).
 
 ## Story and pages
 
