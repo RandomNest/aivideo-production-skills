@@ -1,9 +1,9 @@
 ---
 name: cultural-check
 description: Use when evaluating cultural authenticity, historical context, dialect, social norms, or identity representation. Trigger when users mention "is this accurate culturally," "period accurate," "does this feel authentic," "would people say this," or when a story references specific communities, eras, or regions.
-invocation: After research-agent and before final narrative lock for scenes involving real-world cultures, time periods, or communities.
 metadata:
-  version: 1.0.0
+  invocation: After research-agent and before final narrative lock for scenes involving real-world cultures, time periods, or communities.
+  version: "2.0.0"
   layer: validation
 ---
 
@@ -54,7 +54,7 @@ Before proceeding:
 2. Identify geographic and temporal context.
 3. Identify cultural group(s) represented.
 4. Confirm genre (realism vs stylized reinterpretation).
-5. Review character-lock artifacts for identity markers.
+5. Use the cast brief or current locks for identity markers. Record where qualified consultation is still needed. An automated pass cannot stand in for consultation.
 
 ---
 
@@ -86,14 +86,14 @@ Must include:
 
 # Scoring Rubric
 
-0 = Harmfully inaccurate  
-1 = Major authenticity issues  
-2 = Noticeable inconsistencies  
-3 = Mostly authentic with minor drift  
-4 = Strong authenticity  
-5 = Highly grounded and nuanced  
+0 = Harmfully inaccurate
+1 = Major authenticity issues
+2 = Noticeable inconsistencies
+3 = Mostly authentic with minor drift
+4 = Strong authenticity
+5 = Highly grounded and nuanced
 
-PASS threshold: ≥ 3  
+PASS threshold: ≥ 3
 
 ---
 
@@ -184,3 +184,7 @@ Escalate to Research Tier if:
 - character-psychology
 - narrative-red-team
 - continuity-supervisor
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.

@@ -1,9 +1,9 @@
 ---
 name: audience-simulator
 description: Use when evaluating how different audience segments might perceive clarity, pacing, stakes, and emotional impact. Trigger when users mention "will this work," "is this engaging," "audience reaction," "too slow," "confusing," or before finalizing a draft.
-invocation: After structural and red-team validation, before production lock.
 metadata:
-  version: 1.0.0
+  invocation: After structural and red-team validation, before production lock.
+  version: "2.0.0"
   layer: validation
 ---
 
@@ -45,7 +45,7 @@ Do NOT use for technical continuity checks.
 
 Before proceeding:
 
-1. Review BEATS_v###.md.
+1. Review BEATS_v###.md. Label all predictions as hypotheses. Provide only audience-facing pages or media to fresh readers and store their actual responses separately.
 2. Review SCENES_v###.csv.
 3. Review character arc summaries.
 4. Understand genre expectations.
@@ -175,3 +175,7 @@ Escalate to Judgment Tier if:
 - plausibility-auditor
 - story-architect
 - dialogue-consistency-check
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.

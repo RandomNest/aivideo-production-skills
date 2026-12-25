@@ -1,0 +1,3 @@
+shot_id,scene_id,duration_s,camera_type,blocking_summary,set_id,char_ids,hero_tier,complexity_level,regen_risk_estimate,notes
+S01_SH01,S01,4,wide,Inez releases the key into an open palm,SHOP,INEZ|RAE,B,high,high,Hold both hands in one frame
+S01_SH02,S01,5,medium,Rae looks up then steps toward the door,SHOP,RAE,A,medium,medium,Let the bell ring off screen

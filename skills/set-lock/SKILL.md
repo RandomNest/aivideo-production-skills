@@ -1,9 +1,9 @@
 ---
 name: set-lock
 description: Use when defining a location’s immutable visual and environmental constraints. Trigger when a new location is introduced or before generating visuals in a recurring environment.
-invocation: After script-breakdown identifies a new location and before shot planning or prompt generation.
 metadata:
-  version: 1.0.0
+  invocation: After script-breakdown identifies a new location and before shot planning or prompt generation.
+  version: "2.0.0"
   layer: continuity
 ---
 
@@ -74,6 +74,7 @@ Must include:
 5. Prop Anchors
 6. Tonal / Atmosphere Rules
 7. Forbidden Drift List
+8. Countable Checklist
 
 ---
 
@@ -153,6 +154,20 @@ Explicitly forbid:
 
 ---
 
+## Countable Checklist
+
+Turn the layout into numbered facts a stranger can check with yes or no. Give counts, sides and shapes.
+
+- “Three shelves left of the door, two right” instead of “shelves by the door”.
+- “The bed is against the wall opposite the door” instead of “bed by the wall”.
+- Include default states, such as a lamp switched off or a drawer closed.
+
+For a recurring set, build a simple gray 3D model from the measured plan and save one guide view per camera. Compare each image with its guide. Image models often keep the mood and change the counts, even when given a guide. If a small test keeps drifting, render the set itself in 3D and use the image model only for what it can hold.
+
+Do not train a set LoRA on views that fail the checklist. The training will repeat the errors.
+
+---
+
 # Evaluation Checklist
 
 - Layout clearly described.
@@ -172,6 +187,7 @@ FAIL if:
 - Lighting unspecified.
 - No visual anchors defined.
 - Prop continuity unclear.
+- Repeated elements have no counts.
 - Tone conflicts with genre.
 
 PASS when:
@@ -213,3 +229,7 @@ Escalate to Vision Tier if:
 - prompt-packager
 - qc-grader
 - storyboard-generator
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.

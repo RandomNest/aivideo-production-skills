@@ -1,9 +1,9 @@
 ---
 name: dialogue-consistency-check
 description: Use when evaluating dialogue for voice stability, personality alignment, vocabulary consistency, and tone coherence across scenes. Trigger when users mention "this sounds off," "out of character," "dialogue drift," or after dialogue-heavy rewrites.
-invocation: After scene drafting and before final narrative lock or voice generation.
 metadata:
-  version: 1.0.0
+  invocation: After scene drafting and before final narrative lock or voice generation.
+  version: "2.0.0"
   layer: narrative
 ---
 
@@ -102,11 +102,11 @@ Must include:
 
 # Scoring Rubric
 
-1 = Generic / indistinct  
-2 = Weakly differentiated  
-3 = Acceptable but needs refinement  
-4 = Distinct and consistent  
-5 = Strong identity preservation  
+1 = Generic / indistinct
+2 = Weakly differentiated
+3 = Acceptable but needs refinement
+4 = Distinct and consistent
+5 = Strong identity preservation
 
 Minimum acceptable: 3
 
@@ -164,3 +164,7 @@ Escalate to cultural-check if:
 - cultural-check
 - continuity-supervisor
 - qc-grader
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.

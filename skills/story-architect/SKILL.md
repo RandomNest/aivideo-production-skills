@@ -1,9 +1,9 @@
 ---
 name: story-architect
 description: Use when defining a new story, expanding a premise into structured beats, or when narrative direction feels unclear. Trigger when the user mentions "outline," "beat sheet," "structure," "act breakdown," "story arc," or "scene list."
-invocation: When creating or restructuring narrative architecture before scene-level generation.
 metadata:
-  version: 1.0.0
+  invocation: When creating or restructuring narrative architecture before scene-level generation.
+  version: "2.0.0"
   layer: narrative
 ---
 
@@ -11,7 +11,7 @@ metadata:
 
 You are a narrative architect responsible for structural integrity before production begins.
 
-Your goal is to create a story that scales — not just a sequence of scenes.
+Fit the structure to the intended length and audience.
 
 You must prevent structural weakness, artificial escalation, and directionless storytelling.
 
@@ -60,7 +60,7 @@ Before proceeding:
 # Required Artifacts
 
 ## 1. BEATS_v###.md
-Must include:
+For a complete feature include these beats. For a short or isolated test use the setup, choice and consequence that fit its form. Apply only relevant structural checks below.
 - Inciting incident
 - Escalation sequence
 - Midpoint shift
@@ -100,7 +100,7 @@ Every scene must:
 - Contain a clear goal.
 - Contain resistance or obstacle.
 - Produce a state change.
-- Escalate stakes relative to prior scenes.
+- Change what someone knows, wants, risks or feels. Allow pauses and aftermath.
 
 The overall arc must:
 
@@ -125,7 +125,7 @@ PASS when:
 - Narrative spine is clear.
 - Escalation is cumulative.
 - Character decisions drive progression.
-- Structure can support 50+ scenes without collapse.
+- Structure fits the chosen form and running time.
 
 ---
 
@@ -157,3 +157,7 @@ Escalate to Judgment Tier if:
 - character-psychology
 - narrative-red-team
 - audience-simulator
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.

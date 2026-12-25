@@ -1,9 +1,9 @@
 ---
 name: cost-optimizer
 description: Use when estimating, monitoring, or reducing generation cost across scenes, shots, or full production runs. Trigger when users mention "budget," "cost," "optimize spend," "too many regens," or before scaling render resolution.
-invocation: Before large batch generation and after regen-analyzer identifies inefficiencies.
 metadata:
-  version: 1.0.0
+  invocation: Before each submission and after any routing or scope change.
+  version: "2.0.0"
   layer: governance
 ---
 
@@ -34,7 +34,7 @@ Use this skill:
 - When scaling to feature-length production.
 - When comparing model tiers.
 
-Do NOT use before shot-planner.
+For early paid work use a priced task list and a task attempt limit instead of a shot list and hero tier.
 
 ---
 
@@ -55,10 +55,10 @@ Before proceeding:
 
 - Shot list
 - Estimated per-second cost (per model tier)
-- Average regen rate
+- Average retry rate or a documented initial estimate
 - Resolution tier
 - Hero-tier distribution
-- Budget cap (if defined)
+- Approved caps for governed resources
 
 ---
 
@@ -82,8 +82,8 @@ Must include:
 
 1. Sum total shot durations.
 2. Multiply by per-second cost by tier.
-3. Apply regen multiplier estimate:
-   - Low risk = 1.1x
+3. For planning only, apply an estimated retry multiplier. Price the next request separately for reservation. Track GPU seconds, operator time and disk independently from vendor spend. Example factors follow.
+   - Illustrative low risk = 1.1x
    - Medium risk = 1.3x
    - High risk = 1.6x+
 
@@ -104,7 +104,7 @@ Must include:
 
 ## Tier Discipline
 
-- A shots → premium tier
+- A shots → qualified identity workflow. Premium requires documented cheaper failure, diagnosis and authorization.
 - B shots → mid tier
 - C shots → low-cost tier
 
@@ -190,3 +190,7 @@ Escalate to shot-planner if:
 - model-router
 - budget-gates
 - qc-grader
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.

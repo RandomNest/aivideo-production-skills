@@ -1,9 +1,9 @@
 ---
 name: run-logger
 description: Use when recording every skill invocation, model routing decision, cost impact, QC result, and regeneration attempt. Trigger on every agent execution in the pipeline.
-invocation: Automatically after each skill completes.
 metadata:
-  version: 1.0.0
+  invocation: Once for each non-logging event, whether recorded by hand or by a controller.
+  version: "2.0.0"
   layer: governance
 ---
 
@@ -43,7 +43,7 @@ Use this skill:
 - After every QC pass/fail.
 - After every budget-gate check.
 
-This skill should run automatically.
+Use one unique run_id per event and parent_run_id for related events. Never log the act of logging. Reconcile an existing ID instead of appending a duplicate.
 
 ---
 
@@ -54,7 +54,7 @@ Before proceeding:
 1. Identify skill executed.
 2. Identify model tier used.
 3. Identify cost impact.
-4. Identify result (PASS / FAIL / FIX).
+4. Identify result (PASS / FAIL / FIX / WARN / STOP / PENDING).
 5. Identify artifact version created.
 6. Identify timestamp.
 
@@ -69,10 +69,10 @@ Before proceeding:
 - model_used
 - tier
 - duration_s (if generation)
-- cost_estimate
-- outcome (PASS / FAIL / FIX)
-- artifact_created
-- regen_count (if applicable)
+- estimated_cost
+- outcome (PASS / FAIL / FIX / WARN / STOP / PENDING)
+- artifact_output
+- attempt_number (if applicable)
 - timestamp
 
 ---
@@ -95,7 +95,7 @@ Each row must include:
 - actual_cost (if available)
 - duration_s
 - outcome
-- regen_count
+- attempt_number
 - artifact_output
 - notes
 

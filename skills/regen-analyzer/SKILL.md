@@ -1,9 +1,9 @@
 ---
 name: regen-analyzer
 description: Use when QC failures repeat or when regeneration cycles exceed thresholds. Trigger when multiple FIX or FAIL verdicts occur for the same shot or scene.
-invocation: After qc-grader identifies recurring failure patterns and before issuing further regeneration attempts.
 metadata:
-  version: 1.0.0
+  invocation: After qc-grader identifies recurring failure patterns and before issuing further regeneration attempts.
+  version: "2.0.0"
   layer: production
 ---
 
@@ -83,13 +83,13 @@ Must include:
    - Lighting shift
    - Prop inconsistency
    - Motion artifact
-3. Compare GenPack wording across attempts.
+3. Compare the edit, source references, workflow settings and GenPack across attempts. Diagnose every FAIL and any two consecutive non-passes before retrying.
 4. Identify ambiguity or missing anchors.
 5. Propose targeted changes.
 6. If failures persist:
    - Recommend shot simplification.
    - Recommend split into smaller shots.
-   - Recommend model escalation.
+   - Consider a recut, composite or qualified model change. Keep the same attempt counter and recheck permission, price and limits before any resubmission.
 
 ---
 
@@ -127,7 +127,7 @@ Switch model tier.
 FAIL if:
 
 - Regeneration attempted without adjustment.
-- Same GenPack reused without modification.
+- Same plan repeated without changing any relevant variable.
 - Root cause not identified.
 - Complexity unchanged despite repeated drift.
 
@@ -180,3 +180,7 @@ Budget-Gates if:
 - cost-optimizer
 - budget-gates
 - model-router
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.

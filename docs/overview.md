@@ -1,157 +1,58 @@
-# Overview
+# Department index
 
-AI Video Production Skills is a **model-agnostic**, **artifact-based**, **gate-enforced** framework for producing AI-assisted films and series at scale.
+Use the [run guide](how_to_run.md) to select assignments. This directory groups skills by purpose. The same person may perform multiple passes. Keep the author, reviewer and decision owner clear. Direction, camera, light, design, edit and sound plans merge into one [scene document](scene_document.md).
 
-This is not a prompt library.
+## Story and pages
 
-It is a reusable system for:
-- preventing drift (character / set / voice)
-- enforcing realism (truth + plausibility)
-- maintaining continuity across scenes (world-state)
-- minimizing regen waste (QC + regen learning)
-- keeping costs bounded (budget gates + model routing)
+- [writers-room](../skills/writers-room/SKILL.md)
+- [story-architect](../skills/story-architect/SKILL.md)
+- [screenplay](../skills/screenplay/SKILL.md)
+- [script-breakdown](../skills/script-breakdown/SKILL.md)
+- [character-psychology](../skills/character-psychology/SKILL.md)
+- [dialogue-consistency-check](../skills/dialogue-consistency-check/SKILL.md)
 
----
+## Validation
 
-## What “Skills” Are in This Repo
+- [narrative-red-team](../skills/narrative-red-team/SKILL.md)
+- [audience-simulator](../skills/audience-simulator/SKILL.md)
+- [research-agent](../skills/research-agent/SKILL.md)
+- [plausibility-auditor](../skills/plausibility-auditor/SKILL.md)
+- [cultural-check](../skills/cultural-check/SKILL.md)
 
-A **skill** is a modular unit of work designed to be executed by an agent (human or automated).
+## Direction and design
 
-Each skill includes:
-- when to invoke it (trigger conditions)
-- required inputs and context
-- required output artifacts (versioned)
-- process steps and evaluation checklist
-- pass/fail gate behavior
-- escalation policy (model tiering)
-- common failure modes
-- related skills
+- [direction](../skills/direction/SKILL.md)
+- [casting-performance](../skills/casting-performance/SKILL.md)
+- [production-design](../skills/production-design/SKILL.md)
+- [cinematography](../skills/cinematography/SKILL.md)
 
-Skills are designed to be composable so a pipeline can chain them without relying on chat memory.
+## Continuity
 
----
+- [character-lock](../skills/character-lock/SKILL.md)
+- [set-lock](../skills/set-lock/SKILL.md)
+- [voice-lock](../skills/voice-lock/SKILL.md)
+- [world-state-tracker](../skills/world-state-tracker/SKILL.md)
+- [continuity-supervisor](../skills/continuity-supervisor/SKILL.md)
 
-## Core Design Principles
+## Shots and rendering
 
-### 1) Artifact-Based Memory
-The system does not rely on chat history.
+- [shot-planner](../skills/shot-planner/SKILL.md)
+- [prompt-packager](../skills/prompt-packager/SKILL.md)
+- [storyboard-generator](../skills/storyboard-generator/SKILL.md)
+- [technical-production](../skills/technical-production/SKILL.md)
+- [qc-grader](../skills/qc-grader/SKILL.md)
+- [regen-analyzer](../skills/regen-analyzer/SKILL.md)
 
-It relies on external artifacts:
-- locks (character / set / voice / style)
-- world-state
-- truth packets
-- QC reports
-- regen rules
-- cost reports
-- run logs
+## Editorial and delivery
 
-### 2) Gate Enforcement
-Every stage defines PASS/FAIL criteria.
-Progress happens only when gates pass.
+- [picture-edit](../skills/picture-edit/SKILL.md)
+- [sound-design](../skills/sound-design/SKILL.md)
+- [sequence-review](../skills/sequence-review/SKILL.md)
+- [finishing](../skills/finishing/SKILL.md)
 
-### 3) Closed Loops, Not Linear Prompts
-Failures trigger loops:
-- research → plausibility → revise
-- QC → regen rules → repackage → regenerate
-- cost forecast → simplify → reroute models
+## Operations
 
-### 4) Model-Agnostic
-Skills never hardcode a vendor model.
-They recommend a **tier**:
-- Throughput
-- Judgment
-- Research
-- Vision
-
-### 5) Cost Discipline
-Budgets and regen caps are enforced.
-No silent overspend.
-
----
-
-## The Skill Map (All Skills)
-
-### Narrative Layer
-- `story-architect`
-- `script-breakdown`
-- `character-psychology`
-- `dialogue-consistency-check`
-
-### Validation Layer
-- `research-agent`
-- `plausibility-auditor`
-- `cultural-check`
-- `narrative-red-team`
-- `audience-simulator`
-
-### Continuity Layer
-- `character-lock`
-- `set-lock`
-- `voice-lock`
-- `world-state-tracker`
-- `continuity-supervisor`
-
-### Production Layer
-- `shot-planner`
-- `prompt-packager`
-- `storyboard-generator`
-- `qc-grader`
-- `regen-analyzer`
-
-### Governance Layer
-- `cost-optimizer`
-- `model-router`
-- `budget-gates`
-- `run-logger`
-
----
-
-## Typical End-to-End Flow
-
-1. **Architecture**
-   - story-architect → script-breakdown
-
-2. **Locks**
-   - character-lock / set-lock / voice-lock (and optional style lock)
-
-3. **Truth & Realism**
-   - research-agent → plausibility-auditor → cultural-check (as needed)
-
-4. **Continuity**
-   - world-state-tracker → continuity-supervisor
-
-5. **Production Planning**
-   - shot-planner → storyboard-generator (optional) → prompt-packager
-
-6. **Generation + Quality**
-   - generate → qc-grader → regen-analyzer (if needed)
-
-7. **Cost Governance**
-   - cost-optimizer → budget-gates → model-router (continuous)
-
-8. **Observability**
-   - run-logger logs every step
-
----
-
-## What You Get if You Follow This System
-
-- Characters that don’t change across scenes
-- Sets that remain stable and reproducible
-- Voices that keep identity over time
-- Fewer regen cycles (lower cost)
-- Better story durability (fewer plot holes and weak stakes)
-- Clear “why” behind every decision via logs and artifacts
-- The ability to swap models/providers without collapsing the pipeline
-
----
-
-## Where to Go Next
-
-- System diagram: `ARCHITECTURE.md`
-- Skill contract rules: `agent_contract.md`
-- Artifact naming conventions: `artifact_naming.md`
-- Loop definitions: `loop_architecture.md`
-- Model tiering: `model_policy.md`
-- Budget enforcement: `budget_policy.md`
-- Data spine schemas: `data_spine_templates.md`
+- [model-router](../skills/model-router/SKILL.md)
+- [cost-optimizer](../skills/cost-optimizer/SKILL.md)
+- [budget-gates](../skills/budget-gates/SKILL.md)
+- [run-logger](../skills/run-logger/SKILL.md)

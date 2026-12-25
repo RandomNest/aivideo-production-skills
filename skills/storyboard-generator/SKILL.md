@@ -1,9 +1,9 @@
 ---
 name: storyboard-generator
 description: Use when creating visual pre-visualization frames before committing to full motion generation. Trigger when users mention "storyboard," "visual preview," "composition test," or when regen risk is high and layout validation is needed.
-invocation: After shot-planner and before high-cost generation, especially for complex shots.
 metadata:
-  version: 1.0.0
+  invocation: After a draft package and before its final revision, especially for complex shots.
+  version: "2.0.0"
   layer: production
 ---
 
@@ -161,3 +161,7 @@ Escalate to Judgment Tier if:
 - qc-grader
 - cost-optimizer
 - continuity-supervisor
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.

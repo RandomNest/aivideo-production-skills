@@ -1,9 +1,9 @@
 ---
 name: prompt-packager
 description: Use when assembling structured generation prompts (GenPacks) from validated locks, world-state, and shot plans. Trigger when users mention "generate," "render," "build prompt," "create GenPack," or before proxy/final video generation.
-invocation: After shot-planner PASS and before proxy or final render.
 metadata:
-  version: 1.0.0
+  invocation: Draft after shot-planner PASS for boards. Finalize after board review or a documented skip, before motion.
+  version: "2.0.0"
   layer: production
 ---
 
@@ -70,11 +70,11 @@ Before proceeding:
 
 Must include sections in exact order:
 
-[STYLE]  
-[SET]  
-[CHARACTERS]  
-[ACTION]  
-[NEGATIVES / NO-DRIFT]  
+[STYLE]
+[SET]
+[CHARACTERS]
+[ACTION]
+[NEGATIVES / NO-DRIFT]
 [SETTINGS]
 
 Order must not change.
@@ -83,14 +83,16 @@ Order must not change.
 
 # Process
 
-1. Insert STYLE lock verbatim.
+Start from a checked [scene document](../../docs/scene_document.md). Return the shot if a heading is blank.
+
+1. Insert approved STYLE lock when present, otherwise mark style unspecified.
 2. Insert SET lock verbatim.
 3. Insert relevant CHAR locks verbatim.
 4. Translate shot blocking into ACTION section.
 5. Reinforce anchor details (face markers, lighting anchors).
 6. Add NO-DRIFT constraints explicitly.
 7. Apply REGEN_RULES adjustments if present.
-8. Set generation parameters based on tier.
+8. Pin package status, state version, reference IDs, timing, masks, seed and workflow profile. Keep the full package as the creative record. Map only supported controls to the renderer and flag any unsupported requirement. A draft cannot authorize a motion job.
 
 ---
 
@@ -186,3 +188,7 @@ Escalate to Judgment Tier if:
 - continuity-supervisor
 - cost-optimizer
 - model-router
+
+## Run record
+
+Log this event once with input versions, owner, result, output and cost. Treat proposals as provisional. Check permissions and budget before each submission.
